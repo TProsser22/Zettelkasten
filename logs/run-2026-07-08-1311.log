@@ -1,0 +1,9 @@
+[2026-07-08T13:11:50.2458866-04:00] run starting (NoEmail=True NoAgent=False)
+The run is complete. Two card suggestions were written to `output/2026-07-08-suggestions.md`; email delivery was left to the scheduler wrapper as instructed.
+
+**Card 1 ΓÇö "No Root Cause ΓÇö Blame as Narrative in Complex Systems"** (5323.25.25/4, Continuation). Today's daily review surfaced Richard Cook's claim that safety is an emergent property residing in no component; a deepening search found his companion claim that accident "root causes" are a social fiction ΓÇö failure requires multiple jointly-sufficient faults, so isolating one cause reflects the cultural need to blame, not technical understanding. The card connects this to the narrative fallacy (7120.0A.8), self-organizing fraud (5323.50.50), and the accountability crisis (7120.0.0c/5): safety, failure, and fraud are all non-localizable system properties, which is *why* "bad things keep happening and it's nobody's fault."
+
+**Card 2 ΓÇö "Competence Requires Calibrated Contact with Failure"** (7120.0A.0e/1, Continuation). The review's Ericsson highlight (deliberate practice = sustained effort at what you *can't* do) pairs with Cook's favorite-tagged "failure-free operations require experience with failure." One principle at two scales: experts and systems both stay calibrated only through deliberate contact with the failure boundary ΓÇö with the caveat that this works only in kind learning environments.
+
+Also noted in the file: the *Bridges Out of Poverty* emotional-resources highlight was skipped (no matching branch yet), the Readwise how-to highlight was skipped as meta, and I verified no overlap with the 2026-07-07 and 2026-05-17 suggestion files before writing.
+[2026-07-08T13:14:54.3012590-04:00] email skipped (-NoEmail)

@@ -1,119 +1,57 @@
-"""
-Send Zettelkasten card suggestions via Microsoft Graph API.
+"""Send Zettelkasten card suggestions to self (v2, 2026-07-07).
 
-Usage:
-    python send_email.py --subject "Zettelkasten: Card Title" --body "Email body text"
+Why not Microsoft Graph: personal accounts get 403 ErrorAccessDenied on
+/me/sendMail through the Graph PowerShell client (Mail.Send is not
+pre-authorized for consumer accounts), and personal Azure app registrations
+are deprecated. Both verified 2026-07-07.
 
-Requires:
-    - GRAPH_CLIENT_ID env var (Azure App Registration client ID)
-    - GRAPH_TENANT_ID env var (set to "consumers" for personal Outlook)
-    - First run will prompt for interactive login and cache the token.
+Instead: Gmail SMTP, using the app password already stored for mailbridge in
+Windows Credential Manager (service "mailbridge", account "gmail-main"),
+sending from the Gmail address to Tim's Outlook inbox.
 
-Install dependencies:
-    pip install msal requests
+Run with the mailbridge venv python (it has keyring installed):
+  %USERPROFILE%\\Projects\\mailbridge\\.venv\\Scripts\\python.exe send_email.py --subject "..." --body "..."
 """
 
 import argparse
 import json
-import os
+import smtplib
 import sys
+from email.message import EmailMessage
 from pathlib import Path
 
-import msal
-import requests
+import keyring
 
-TOKEN_CACHE_PATH = Path(__file__).parent / ".token_cache.json"
-
-CLIENT_ID = os.environ.get("GRAPH_CLIENT_ID", "")
-TENANT_ID = os.environ.get("GRAPH_TENANT_ID", "consumers")
-SCOPES = ["Mail.Send"]
-GRAPH_ENDPOINT = "https://graph.microsoft.com/v1.0"
-
-
-def get_msal_app():
-    cache = msal.SerializableTokenCache()
-    if TOKEN_CACHE_PATH.exists():
-        cache.deserialize(TOKEN_CACHE_PATH.read_text())
-
-    app = msal.PublicClientApplication(
-        CLIENT_ID,
-        authority=f"https://login.microsoftonline.com/{TENANT_ID}",
-        token_cache=cache,
-    )
-    return app, cache
-
-
-def get_access_token():
-    app, cache = get_msal_app()
-
-    accounts = app.get_accounts()
-    if accounts:
-        result = app.acquire_token_silent(SCOPES, account=accounts[0])
-        if result and "access_token" in result:
-            return result["access_token"]
-
-    # Interactive login required on first use
-    result = app.acquire_token_interactive(scopes=SCOPES)
-
-    if "access_token" not in result:
-        print(f"Authentication failed: {result.get('error_description', 'Unknown error')}", file=sys.stderr)
-        sys.exit(1)
-
-    # Persist token cache
-    if cache.has_state_changed:
-        TOKEN_CACHE_PATH.write_text(cache.serialize())
-
-    return result["access_token"]
-
-
-def send_email(subject: str, body: str):
-    if not CLIENT_ID:
-        print("Error: GRAPH_CLIENT_ID environment variable not set.", file=sys.stderr)
-        print("Set it to your Azure App Registration client ID.", file=sys.stderr)
-        sys.exit(1)
-
-    token = get_access_token()
-
-    # Send to self (authenticated user)
-    me_response = requests.get(
-        f"{GRAPH_ENDPOINT}/me",
-        headers={"Authorization": f"Bearer {token}"},
-    )
-    me_response.raise_for_status()
-    my_email = me_response.json().get("mail") or me_response.json().get("userPrincipalName")
-
-    message = {
-        "message": {
-            "subject": subject,
-            "body": {
-                "contentType": "Text",
-                "content": body,
-            },
-            "toRecipients": [
-                {"emailAddress": {"address": my_email}}
-            ],
-        }
-    }
-
-    response = requests.post(
-        f"{GRAPH_ENDPOINT}/me/sendMail",
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-        },
-        data=json.dumps(message),
-    )
-    response.raise_for_status()
-    print(f"Email sent to {my_email}: {subject}")
+MAILBRIDGE_CONFIG = Path.home() / "Projects" / "mailbridge" / "accounts.json"
+FROM_ACCOUNT = "gmail-main"
+DEFAULT_TO = "timothy.prosser@outlook.com"
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = 465
 
 
 def main():
     parser = argparse.ArgumentParser(description="Send Zettelkasten suggestion email")
-    parser.add_argument("--subject", required=True, help="Email subject line")
-    parser.add_argument("--body", required=True, help="Email body text")
+    parser.add_argument("--subject", required=True)
+    parser.add_argument("--body", required=True)
+    parser.add_argument("--to", default=DEFAULT_TO)
     args = parser.parse_args()
 
-    send_email(args.subject, args.body)
+    accounts = json.loads(MAILBRIDGE_CONFIG.read_text(encoding="utf-8"))["accounts"]
+    from_addr = accounts[FROM_ACCOUNT]["address"]
+    password = keyring.get_password("mailbridge", FROM_ACCOUNT)
+    if not password:
+        sys.exit(f"No app password stored for '{FROM_ACCOUNT}' in Windows Credential Manager.")
+
+    msg = EmailMessage()
+    msg["Subject"] = args.subject
+    msg["From"] = from_addr
+    msg["To"] = args.to
+    msg.set_content(args.body)
+
+    with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT) as smtp:
+        smtp.login(from_addr, password)
+        smtp.send_message(msg)
+    print(f"Email sent from {from_addr} to {args.to}: {args.subject}")
 
 
 if __name__ == "__main__":

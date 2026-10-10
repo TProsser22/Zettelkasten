@@ -1,0 +1,28 @@
+[2026-08-20T20:00:27.2523825-04:00] run starting (NoEmail=False NoAgent=False)
+Permission allow rule (.claude\settings.json): Write(output/*) is not matched by file permission checks ΓÇö only Edit(path) rules are. Use Edit(output/*) instead (Edit rules cover all file-editing tools).
+Steps 1ΓÇô6 complete. Written to `output/2026-08-20-suggestions.md`.
+
+**Step 1 ΓÇö Daily review:** available (review 211371832, 4 highlights: Tetlock, Gurri, Deutsch, Bookstaber).
+
+**Step 2 ΓÇö Themes:** (a) the public's reaction to expert forecasting failure ΓÇö Tetlock and Gurri describing the same event from opposite sides; (b) Deutsch's claim that no system prevents disaster, so error-correction is the only rational criterion; (c) agent-based modeling as complexity science's method.
+
+**Step 3 ΓÇö Cards read:** all 9 transcribed files. The 1000 branch has zero transcribed cards; 2000 has only 2323.
+
+**Step 4 ΓÇö Readwise deepening:** two vector searches surfaced the Popper attribution behind Deutsch's criterion, Taleb's small/reversible-error framing, Gurri's "the public can only express an opinion," and his zombie-institution passage.
+
+**Step 5ΓÇô6 ΓÇö Two cards proposed:**
+
+1. **Error-Correction as the Criterion** (`5000F.5.5/1`, Branch) ΓÇö Deutsch/Popper: judge institutions by repair capacity, not forecast quality. Fills a real hole: the Antinet has roughly a dozen cards establishing that planning fails and experts can't forecast, and none saying what to judge a system by instead.
+
+2. **The Public Can Only Negate** (1000 branch, near `1501.3.4`, Branch) ΓÇö Gurri via Lippmann: the public repudiates but cannot propose, hence institutions that survive by default.
+
+The two are deliberately coupled. Card 2's argument is that Gurri's public runs Card 1's error-correction machinery with the replacement half missing ΓÇö which is why Davies' "tear down the whole system" yields zombie institutions rather than better ones.
+
+Two things to flag honestly:
+
+- **Addresses are provisional.** Only 9 card files are transcribed, and the 2026-08-17 run already referenced 7120.1.0a/b existing physically but not in `cards/`. Both addresses need checking against the physical box; Card 2's especially, since I've never seen a 1501 card.
+- **I dropped the Bookstaber highlight.** Agent-based modeling genuinely contradicts 5319.4.25's "no mathematical model can predict emergence" ΓÇö ABM generates and explores rather than predicts, which is a distinction worth a card. But one thin highlight wasn't enough to write it without inventing the argument, so I left it for a future run rather than padding to a third card.
+
+No email sent, per instruction.
+Email sent from rh41sprosser@gmail.com to timothy.prosser@outlook.com: Zettelkasten: Error-Correction as the Criterion / The Public Can Only Negate
+[2026-08-20T20:07:19.3372343-04:00] run complete

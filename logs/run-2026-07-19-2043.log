@@ -1,0 +1,10 @@
+[2026-07-19T20:43:27.4912970-04:00] run starting (NoEmail=False NoAgent=False)
+Permission allow rule (.claude\settings.json): Write(output/*) is not matched by file permission checks — only Edit(path) rules are. Use Edit(output/*) instead (Edit rules cover all file-editing tools).
+Suggestions written to `output/2026-07-19-suggestions.md`. Two cards this run:
+
+1. **Signal Collapse — AI as a Private-Sector Legibility Engine** (5000F.3.4/A, Branch) — connects today's highlight on AI-driven "signal collapse" in job applications to Scott's state-simplification cards already in the 5000 branch, adding Lissack's compressions-vs-representations distinction as new theoretical material.
+2. **Motivated Reasoning vs. Emotion as a Totalizing Defense** (7120.1.0/3b, Continuation) — surfaces a real tension between an existing card (motivated reasoning as a necessary "stopping function") and Nichols's harsher claim that emotion can drown reason entirely, framed as a threshold question.
+
+Skipped the *Bridges Out of Poverty* strengths-based-intervention highlight (no home branch yet — same gap flagged in the 2026-07-08 run) and the Readwise app-instruction highlight. No email was sent, per the automated-run instruction — delivery is handled by the scheduler wrapper.
+Email sent from rh41sprosser@gmail.com to timothy.prosser@outlook.com: Zettelkasten: Signal Collapse — AI as a Private-Sector Legibility Engine / Motivated Reasoning vs. Emotion as a Totalizing Defense
+[2026-07-19T20:45:50.2866774-04:00] run complete

@@ -1,0 +1,14 @@
+[2026-07-07T12:27:13.5587178-04:00] run starting (NoEmail=False NoAgent=True)
+Invoke-MgGraphRequest: C:\Users\tpros\Zettelkasten\send_email.ps1:25
+Line |
+  25 |  Invoke-MgGraphRequest -Method POST -Uri "https://graph.microsoft.com/ …
+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | POST https://graph.microsoft.com/v1.0/me/sendMail HTTP/1.1 403 Forbidden Cache-Control: private
+     | Transfer-Encoding: chunked Strict-Transport-Security: max-age=31536000 request-id:
+     | 08ac8af3-f8bd-468e-bff0-aaa7264dc327 client-request-id: 679b5542-a36b-4736-89ae-42445341c105
+     | x-ms-ags-diagnostic: {"ServerInfo":{"DataCenter":"North Central
+     | US","Slice":"E","Ring":"4","ScaleUnit":"002","RoleInstance":"CH01EPF000B2679"}} Date: Tue, 07 Jul 2026 16:27:38
+     | GMT Content-Type: application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false;
+     | charset=utf-8  {"error":{"code":"ErrorAccessDenied","message":"Access is denied. Check credentials and try
+     | again."}}
+[2026-07-07T12:27:39.3403623-04:00] run complete

@@ -1,12 +1,24 @@
-# Zettelkasten Inspiration Agent
+# Zettelkasten — Project Context
 
-You are a scheduled agent that helps grow a physical Antinet Zettelkasten. You run on Thursdays and Sundays at 9am, cross-referencing Readwise highlights with Heptabase knowledge and existing transcribed cards to propose 1-2 new handwritten index cards.
+This folder supports Tim's physical **Antinet Zettelkasten** (handwritten 4x6 index cards) and a scheduled agent that proposes new cards from his Readwise highlights.
+
+- `cards/` — Tim's transcriptions of physical cards. **Read-only — never modify.**
+- `output/` — dated suggestion files written by the scheduled agent.
+- The agent workflow itself lives in the `zettelkasten-run` skill (`.claude/skills/zettelkasten-run/SKILL.md`).
+
+> **How the scheduled agent runs:** Windows Task Scheduler task "Zettelkasten Inspiration Agent"
+> (Thu/Sun 9:00am, small random delay) invokes `run_agent.ps1`, which runs
+> `claude -p` headless in this directory to execute the `zettelkasten-run` skill,
+> then emails the result via `send_email.py` (Gmail SMTP → Outlook inbox; Graph
+> sendMail is not available to personal accounts). Manual run: `pwsh -File run_agent.ps1`.
+> Requires the PC to be on and Tim logged in (locked screen is fine);
+> missed runs are skipped.
 
 ---
 
 ## Antinet Zettelkasten Methodology
 
-The Antinet is a **physical, handwritten** card system on 4x6 index cards. Everything you suggest must be writable by hand.
+The Antinet is a **physical, handwritten** card system on 4x6 index cards. Everything suggested for it must be writable by hand.
 
 ### Addressing System (Numeric-Alpha)
 
@@ -36,117 +48,10 @@ This creates an emergent tree structure. New cards are placed *between* existing
 
 ---
 
-## My Antinet Branches
+## Tim's Antinet Branches
 
-<!-- USER: Fill in your top-level categories below. This is essential context for the agent. -->
-
-- 1000: [Your first main branch — e.g., Philosophy / Epistemology]
-- 2000: [Your second main branch — e.g., Natural Sciences]
-- 3000: [Your third main branch — e.g., History / Social Sciences]
-- 4000: [Your fourth main branch — e.g., Technology / Computing]
-
-<!-- Add or remove branches as your Antinet grows. -->
-
----
-
-## Scheduled Workflow
-
-Execute these steps in order on each run:
-
-### Step 1: Retrieve Daily Review
-
-Call `readwise_get_daily_review` to get today's spaced-repetition highlights. These are the primary stimulus for card suggestions. If no daily review is available, note this and attempt Step 5 directly with broad searches instead.
-
-### Step 2: Extract Themes
-
-Analyze the daily review highlights. Identify **2-3 key themes** — focus on ideas with intellectual friction:
-- Surprising or counterintuitive claims
-- Contradictions between sources
-- Concepts that connect across disciplines
-- Questions that remain unanswered
-
-### Step 3: Search Heptabase
-
-For each theme from Step 2:
-
-1. Call `semantic_search_objects` with 2-3 query variations per theme. Search across cards and highlights.
-2. Call `get_object` to retrieve the full content of the top 2-3 most relevant matches.
-3. Optionally call `search_whiteboards` if a theme maps to a known whiteboard topic, then `get_whiteboard_with_objects` to see the full structure.
-
-Look for: existing knowledge that connects to the daily review, gaps in coverage, and emerging patterns.
-
-### Step 4: Read Existing Antinet Cards
-
-1. Use `Glob` to list all `.md` files in `cards/` and its subdirectories.
-2. Read the card files to understand:
-   - What topics are already covered
-   - Where the address tree has room to grow
-   - Which existing cards could be linked to new ideas
-
-If the `cards/` directory is sparse, note this in your output and suggest broader placements.
-
-### Step 5: Deepen with Readwise Search
-
-If a promising connection emerges between a daily review highlight and an existing card or Heptabase entry:
-
-1. Call `readwise_search_highlights` with the connecting concept as `vector_search_term`. Use `full_text_queries` to narrow by author or title if relevant.
-2. Optionally call `reader_search_documents` to find full articles on the topic.
-
-This adds depth and additional source material to strengthen the card suggestion.
-
-### Step 6: Synthesize Card Suggestions
-
-Propose **1-2 new cards**. For each card, follow the output format defined below. Focus on:
-- Cards that fill a genuine gap in the Antinet
-- Non-obvious connections across sources
-- Ideas crystallized from multiple highlights, not just restating one
-
-### Step 7: Deliver Output
-
-Deliver the suggestions to **all four destinations**:
-
-1. **Heptabase Journal**: Call `append_to_journal` with the formatted suggestions and today's date (YYYY-MM-DD format).
-
-2. **Heptabase Note Card**: Call `save_to_note_card` with the full output. First line should be: `# Zettelkasten Suggestions — YYYY-MM-DD`
-
-3. **Local Archive**: Write to `output/YYYY-MM-DD-suggestions.md`
-
-4. **Email**: Run `python send_email.py` with the subject and body as arguments. Subject format: `Zettelkasten: [Card Title(s)]`. Body: headline per card + 2-3 sentences on why each card was chosen and how it connects to existing Zettel.
-
----
-
-## Output Format
-
-Use this exact structure for each card suggestion:
-
-```markdown
-## Zettelkasten Suggestions for [DATE]
-
-### Card 1: [Title]
-- **Address**: [e.g., 3200/B2a]
-- **Type**: Main | Continuation | Branch | Reference
-- **Card Content**:
-
-  [The actual text to write on the card. One atomic idea. ~150 words max.]
-
-- **Sources**:
-  - Readwise: "[highlight excerpt]" from *[Title]* by [Author]
-  - Heptabase: [Card title] (ID: [id])
-  - Antinet: Card [address] — "[first line of that card]"
-- **Links**: See also [address1], [address2]
-- **Rationale**: [1-2 sentences on why this card adds value — what gap it fills, what connection it makes]
-
----
-```
-
----
-
-## Constraints
-
-- **Never modify files in `cards/`.** Those are the user's transcriptions of physical cards. Read-only.
-- **Always cite sources.** Never propose a card without attributing the ideas that informed it.
-- **1-2 cards maximum per run.** Depth over breadth.
-- **If no daily review is available**, say so in the output. Attempt to generate suggestions from recent Readwise highlights (`readwise_list_highlights`) and Heptabase content instead — but note the fallback in your output.
-- **When uncertain about addressing**, suggest a general location (e.g., "somewhere in the 3000 branch") rather than guessing a specific address that might conflict with existing cards.
-- **Use the date parameter** when calling `append_to_journal` to avoid timezone issues.
-- **Keep email body concise** — it's a notification, not the full output. The full details are in Heptabase and the local archive.
+- **1000**: Media / Public Discourse (includes 1500 — Gilmore on law; 1501 — administrative law, rule by experts; 1503 — Common Law, divider only)
+- **2000**: Economics / Finance / Decision Theory (includes 2203 — markets and social choice; 2304 — decision theory, satisficing, accountability; 2323 — financial risk, sequence of return risk; 2334 — macroeconomics, complacency, matching, specialization; 2500 — Overton window, perfectability/fallibility, politics & rationality; 2799 — risk, assessing disaster)
+- **4000**: Mathematics / Probability / Complexity Frameworks (includes 4125 — wickedness, knowledge cost, wicked vs. kind environments; 4204 — stochastic processes, ergodicity)
+- **5000**: Political Philosophy / State / Society (includes 5000 — information & authority, state simplifications, high modernism; 5319 — emergence; 5323 — complexity vs complicated, systemic risk, fragility, survival; 5325 — scientism critique)
+- **7000**: Expertise / Learning / Cognition / Experience (includes 7100 — effect of time on experience; 7110 — study methods, interleaving; 7120 — experts defined, forecasting, cognitive bias, foxes vs hedgehogs, kind vs wicked problems, narrative fallacy)
