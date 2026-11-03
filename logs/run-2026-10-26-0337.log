@@ -1,0 +1,20 @@
+[2026-10-26T03:37:37.5399443-04:00] run starting (NoEmail=False NoAgent=False)
+I ran steps 1ΓÇô6 and wrote two card suggestions to `output/2026-10-26-suggestions.md`. I didn't send any email.
+
+The daily review had 4 highlights. I left out the Cowen mobility highlight because card 2334.49.1 already covers it.
+
+**Card 1: Power Manufactures Its Own Confirmation** (`4125.27.25b`, continuation)
+- Built from the Graeber highlight, plus Soyer & Hogarth, Hofstadter and Taleb from a Readwise search.
+- Card 4125.27.25 says what we observe is shaped by our theories. This card adds that people with power go further and rebuild the world to match their theory. Then agreement between the world and the theory stops proving anything.
+- It links card 4125.27.25 to the high-modernism and rule-by-experts cards (5000F.5.5, 1501.3.4).
+
+**Card 2: We Learn What Does Not Work. Why Rules of Order Are Negative** (`2334.52.3a`, continuation)
+- Built from the Weimer and Nichols highlights, plus Popper (via Taleb) and Hayek.
+- The idea: we only learn for sure when something fails, so inherited rules take the form of prohibitions. Taboos and the scientific method both record failures without claiming to know the right answer.
+- It overlaps the 2026-08-20 card "Error-Correction as the Criterion"; the file explains how they differ.
+
+**Possible fix for an open note on card 2334.52.3:** The transcription guesses that its citation "Weimer, N." means Norbert Wiener. But your Readwise library has a document titled *Weimer_ct_vol8_iss10_11* with closely related Hayek-style material, so the citation may really be Weimer (probably Walter B. Weimer). The initial "N." doesn't fit, and I couldn't find the card's exact wording in the highlights. Check it against the physical card before changing anything; I left `cards/` untouched.
+
+As usual, I picked both addresses from the transcribed cards and earlier suggestion files only. Check the physical box for collisions before writing them.
+Email sent from rh41sprosser@gmail.com to timothy.prosser@outlook.com: Zettelkasten: Power Manufactures Its Own Confirmation / We Learn What Does Not Work. Why Rules of Order Are Negative
+[2026-10-26T03:40:39.5393827-04:00] run complete

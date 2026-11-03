@@ -1,0 +1,14 @@
+[2026-10-15T18:28:00.1115337-04:00] run starting (NoEmail=False NoAgent=False)
+I wrote two card suggestions to `output/2026-10-15-suggestions.md`. No email was sent.
+
+Today's Daily Review had four highlights: Harari (via Big Think), Tetlock, Nichols and Frum. The cards are built mainly on Harari and Tetlock.
+
+1. **Information Is Cheap, Truth Is Not ΓÇö the Lopsided Collapse** (proposed at `4125.24.24c/1`). AI makes knowledge cheaper to create, store, find and summarize, but checking whether it's true still costs a lot. So truth gets relatively more expensive, and when it costs more to get than it's worth, staying ignorant becomes the rational choice. Sources: Harari, the *Zero-Cost Knowledge Shock* article, Brennan's "rational ignorance" and Sowell.
+2. **A Hedgehog's "Impossible" Is a 1-in-5 Event** (proposed at `7120.1.2a/3`). Tetlock's numbers show hedgehogs' errors cluster at the extremes: what they call "impossible" happens 19.8% of the time, versus 9.9% for foxes. That's exactly where tail risk lives, which links the expertise cards to the risk cards at 5323. The Frum debt-ceiling line is my own analogy, not Tetlock's claim; the file says so, so you can drop it.
+
+Things to check against the physical box:
+- **Addresses:** I avoided `4125.24.24d` and `7120.3.5b` because earlier runs already proposed them, and the transcriptions can't tell me whether you wrote those cards. Confirm that `4125.24.24c/1` and `7120.1.2a/3` are actually free.
+- **Possible citation error:** card `4125.24.24c` credits "Cushman, D (2025)", but its quote matches word for word a highlight from the *Zero-Cost Knowledge Shock* article. Card `4125.24.24` credits that same article to Ide & Talamas, so one of the two attributions may be wrong.
+- **Nichols highlight:** I didn't make a card from it. It fits best as a third voice in the Cipolla vs. Bonhoeffer contrast card the 2026-08-30 run flagged, and the file notes that.
+Email sent from rh41sprosser@gmail.com to timothy.prosser@outlook.com: Zettelkasten: Information Is Cheap, Truth Is Not ù the Lopsided Collapse / A Hedgehog's "Impossible" Is a 1-in-5 Event
+[2026-10-15T18:30:17.1435876-04:00] run complete
