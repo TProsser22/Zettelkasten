@@ -1,0 +1,18 @@
+[2026-11-16T11:34:08.1768811-05:00] run starting (NoEmail=False NoAgent=False)
+Warning: this sign-in can end at any time from now until 2026-11-18. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+I've written two card suggestions to `output/2026-11-16-suggestions.md`. No email was sent, since the wrapper script handles delivery.
+
+**Card 1: Markets Judge Results; Politics Sells Processes** (address 2203.25.0a)
+- Brennan says people skip information when it costs more than it's worth. Sowell adds that judging a political process is far more expensive than judging a product.
+- Together they explain why that kind of rational ignorance hits voting much harder than buying.
+- It also questions Cipolla's voting example on 2304.25.1/3: some votes that look stupid may be a rational response to those costs.
+- The Brennan highlight was already used on 2026-10-15, but for a different point (AI and verification). The output file notes this.
+
+**Card 2: Markets Harvest Luck, Not Skill** (address 2203.25.0b)
+- Taleb argues markets work because many people try and some get lucky, not because skill is rewarded.
+- The card links that to the ergodicity card (4204.50.40) and the survivorship card (7120.0A.5): the group benefits, while any one participant may go broke.
+- It also brings in Nason's point that decision theory assumes the certainty of science.
+
+I left out the Hoffer highlight from today's review because the 2026-10-22 run already proposed a Hoffer card. No earlier run has proposed anything under 2203, but check the physical box for those two addresses before you write them.
+Email sent from rh41sprosser@gmail.com to timothy.prosser@outlook.com: Zettelkasten: Markets Judge Results; Politics Sells Processes / Markets Harvest Luck, Not Skill
+[2026-11-16T11:35:47.4920353-05:00] run complete

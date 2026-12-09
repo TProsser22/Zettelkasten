@@ -1,0 +1,22 @@
+[2026-11-26T14:00:22.3574719-05:00] run starting (NoEmail=False NoAgent=False)
+I ran steps 1ΓÇô6 and saved two card suggestions to `output/2026-11-26-suggestions.md`. I didn't send any email; the scheduler handles delivery.
+
+**Daily review (2026-11-26):** four highlights. Two are from Hofstadter, one from Akerlof & Kranton, and one from Cipolla.
+- **Skipped Cipolla:** the highlight is just an embedded page image with no readable text.
+- **Skipped Akerlof & Kranton:** that highlight was already the core of the 2026-10-29 "Identity Is a Preference" card.
+
+**Card 1: "Experts Don't Decide ΓÇö They Set the Terms"** (`5000G.1.3/B`, Continuation)
+- **The tension:** Hofstadter says two things that seem to clash. Experts are technicians who take the terms power hands them, yet they also "set the very terms in which the issues were perceived."
+- **The resolution:** power picks the goals, and experts supply the categories the decision is made in. The card links this to Scott's state simplifications (`5000F.3.4`) and the rule-by-experts cards (`1501.3.x`).
+- **Overlap:** the 2026-10-26 Graeber card already used the same Hofstadter quote, but only as supporting evidence. This card is about the tension itself.
+
+**Card 2: "A History of Bankruptcies Is Not a History of Business"** (`7120.0A.5a`, Continuation of Survivorship Bias)
+- **The point:** Hofstadter warns that his own book oversamples the failure it studies. That is the mirror image of survivorship bias, and it works as a check on the crisis-genre books in the 7120 and 5000 branches (Nichols, Gurri, Davies).
+- **Caveat:** calling it "reverse survivorship bias" is my framing, not Hofstadter's. I say so on the card.
+
+**Before writing either card:**
+- Neither address appears in the transcribed cards or earlier suggestion files, but check the physical box for collisions.
+- For the Hofstadter quotes I only had Kindle locations, not page numbers.
+- The Farina source on Card 1 actually runs the other way (politicians choosing which experts frame the issue). The card labels it as a complication, not support.
+Email sent from rh41sprosser@gmail.com to timothy.prosser@outlook.com: Zettelkasten: Experts Don't Decide ù They Set the Terms / A History of Bankruptcies Is Not a History of Business
+[2026-11-26T14:03:22.8378641-05:00] run complete

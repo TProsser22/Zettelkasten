@@ -1,0 +1,12 @@
+[2026-11-12T14:21:23.6092448-05:00] run starting (NoEmail=False NoAgent=False)
+Warning: this sign-in ends between 2026-11-15 and 2026-11-18 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+I've written the 2026-11-12 suggestions to `output/2026-11-12-suggestions.md`. Both cards are continuations in branch 7120/5000, and I did not send email.
+
+- **Card 1, "Simple Rules Often Beat the Expert":** proposed as a continuation of 7120.3.4/1, covering Meehl's actuarial-vs-clinical result and the Camerer & Johnson finding. The Antinet has no card on it.
+- **Card 2, "Authority Did Not Get Worse, It Got Visible":** proposed as a continuation of 5000A4-9.10.25, combining the Gurri and Nichols highlights. It adds exposure as a third cause of the crisis of expertise, alongside unaccountability and the end of information scarcity.
+
+Both addresses are guesses, so check them against your physical box. The Meehl and Camerer & Johnson page numbers also need checking against the originals before you write them out.
+
+I skipped two daily-review highlights. The Nichols one was cut off mid-sentence, and the Phillips one on addiction had no natural branch.
+Email sent from rh41sprosser@gmail.com to timothy.prosser@outlook.com: Zettelkasten: Simple Rules Often Beat the Expert / Authority Did Not Get Worse, It Got Visible
+[2026-11-12T14:22:09.8699282-05:00] run complete

@@ -1,0 +1,17 @@
+[2026-11-22T13:06:34.7782088-05:00] run starting (NoEmail=False NoAgent=False)
+I've written this run's suggestions to `output/2026-11-22-suggestions.md`. I didn't send email; the wrapper script handles that.
+
+Today's Readwise daily review had four highlights (Hanania, Sowell, Farina, Bookstaber), so I didn't need to fall back to recent highlights. I proposed two cards:
+
+1. **Reviewable Decisions ΓÇö the Car and the Airplane** (continuation of `2304.3.2a`, e.g. `2304.3.2a/1`). Sowell contrasts driving, a decision you can review and change along the way, with flying, a "package deal" you can't change once you're airborne. The card pairs that with Davies' law that you can only be accountable for what you can still change, and with Taleb's point that small, reversible mistakes teach you something. No earlier run has used the Sowell passage.
+2. **Smart Is a Property of the Environment** (continuation of `7120.1.0f`, e.g. `7120.1.0f/1`). Hanania says no individual is smart on their own, and a chapter in Farina's book says true expertise depends on the environment, not the learner. Sowell's point about scattered knowledge ties them together.
+
+I left two highlights unused:
+- **Bookstaber's emergence definition** repeats what `5319.4.25` and the 2026-10-01 suggestion already cover.
+- **The NDM highlight** is just a literature survey, with no claim to build a card on.
+
+Before you write the cards:
+- **Card 2's Farina quote:** it comes from one chapter of an edited book, so check that chapter's author and page.
+- **Addresses:** check the physical box. I picked them using only the transcribed cards and earlier suggestion files, and I avoided `2304.3.2b`, which the 2026-10-04 run already proposed.
+Email sent from rh41sprosser@gmail.com to timothy.prosser@outlook.com: Zettelkasten: Reviewable Decisions ù the Car and the Airplane / Smart Is a Property of the Environment
+[2026-11-22T13:08:26.6482840-05:00] run complete
